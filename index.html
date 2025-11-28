@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>PriceDropper - Smart Discount Calculator</title>
+    
+    <style>
+        body {
+            background:#f5f5f5;
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px ;
+            width: 320px;
+            text-align: center;
+        }
+
+        input {
+            width: 85%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #999;
+            font-size: 15px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            width: 90%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            font-size: 16px;
+
+        }
+
+        button:hover {
+            background: #005fcc;
+        }
+
+        #result, #errorMsg {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        #errorMsg {
+            color: red;
+        }
+
+        #result {
+            color: green;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>💸 PriceDropper</h2>
+        <p>Smart Discount Calculator</p>
+
+        <input type="text" id="price" placeholder="Enter Original Price">
+        <input type="text" id="discount" placeholder="Enter Discount %">
+
+        <button onclick="calculateDiscount()">Calculate Final Price</button>
+
+        <div id="errorMsg"></div>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculateDiscount() {
+            let price = document.getElementById("price").value;
+            let discount = document.getElementById("discount").value;
+
+
+            document.getElementById("errorMsg").innerHTML = "";
+            document.getElementById("result").innerHTML = "";
+
+            if (isNaN(price) || isNaN(discount) || price === "" || discount === "") {
+                document.getElementById("errorMsg").innerHTML = "❗ Please enter valid numeric values";
+                return;
+            }
+
+            price = parseFloat(price);
+            discount = parseFloat(discount);
+
+            if (discount < 0 || discount > 100) {
+                document.getElementById("errorMsg").innerHTML = "❗ Discount must be between 0 and 100";
+                return;
+            }
+
+
+            let savedAmount = (price * discount) / 100;
+            let finalPrice = price - savedAmount;
+
+            document.getElementById("result").innerHTML =
+                `You save ₹${savedAmount.toFixed(2)}<br>Final Price: ₹${finalPrice.toFixed(2)}`;
+        }
+    </script>
+
+</body>
+</html>
+
+
